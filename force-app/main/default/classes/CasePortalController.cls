@@ -11,7 +11,11 @@ public with sharing class CasePortalController {
       Priority = priority,
       Status = 'New'
     );
-    insert c;
+    //We need to add security to this DML operation
+    if (Case.SObjectType.getDescribe().isCreateable()) {
+      insert c;
+    }
+
     return c.Id;
   }
 
@@ -29,6 +33,7 @@ public with sharing class CasePortalController {
         Last_Integration_Error__c
       FROM Case
       WHERE CreatedById = :UserInfo.getUserId()
+      WITH USER_MODE
       ORDER BY CreatedDate DESC
     ];
   }
