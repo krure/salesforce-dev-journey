@@ -11,8 +11,12 @@ public with sharing class CasePortalController {
       Priority = priority,
       Status = 'New'
     );
-    //We need to add security to this DML operation
-    if (Case.SObjectType.getDescribe().isCreateable()) {
+    //We need to add security to this DML operation , by getting the user permissions to insert records.
+    //the deferred constant indicates that no child relationships will be loaded at this time
+    if (
+      Case.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED)
+        .isCreateable()
+    ) {
       insert c;
     }
 
