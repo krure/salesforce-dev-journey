@@ -54,6 +54,7 @@ public class CaseService {
       SELECT Id, Status, WhatId
       FROM Task
       WHERE WhatId IN :newCases AND (NOT Status = 'Completed')
+      WITH USER_MODE
     ];
 
     //Create a map to store the related tasks for each case

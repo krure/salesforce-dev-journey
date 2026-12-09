@@ -76,7 +76,13 @@ public class IntegrationService {
       }
     }
     try {
-      update casesToUpdate;
+      //Check permissions to update the cases
+      if (
+        Case.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED)
+          .isUpdateable()
+      ) {
+        update casesToUpdate;
+      }
     } catch (DmlException dmlEx) {
       // Log DML error with Error Logging Framework
       List<Id> caseIds = new List<Id>();
