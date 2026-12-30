@@ -67,6 +67,7 @@ public with sharing class MassUserCreatorController {
     for (Profile p : [
       SELECT Id, Name
       FROM Profile
+      WITH USER_MODE
       ORDER BY Name ASC
       LIMIT 200
     ]) {
@@ -81,6 +82,7 @@ public with sharing class MassUserCreatorController {
     for (UserRole r : [
       SELECT Id, Name
       FROM UserRole
+      WITH USER_MODE
       ORDER BY Name ASC
       LIMIT 500
     ]) {
@@ -96,6 +98,7 @@ public with sharing class MassUserCreatorController {
       SELECT Id, Label
       FROM PermissionSet
       WHERE IsOwnedByProfile = FALSE
+      WITH USER_MODE
       ORDER BY Label ASC
       LIMIT 500
     ]) {
@@ -171,7 +174,11 @@ public with sharing class MassUserCreatorController {
       }
     }
 
-    if (!assignments.isEmpty()) {
+    if (
+      !assignments.isEmpty() &&
+      User.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED)
+        .isCreateable()
+    ) {
       Database.insert(assignments, false);
     }
     return results;
