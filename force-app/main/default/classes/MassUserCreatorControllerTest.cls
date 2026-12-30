@@ -98,8 +98,8 @@ private class MassUserCreatorControllerTest {
     );
     Test.stopTest();
 
-    System.assertEquals(true, results[0].success, results[0].errorMessage);
-    System.assertEquals(
+    Assert.areEqual(true, results[0].success);
+    Assert.areEqual(
       1,
       [
         SELECT COUNT()
