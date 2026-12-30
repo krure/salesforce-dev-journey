@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Mass User Creator - Admin</label>
+    <description
+  >Da acceso a la clase Apex y a la pestaña de creación masiva de usuarios. Para crear usuarios también se requiere el permiso "Administrar usuarios" (Manage Users).</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <classAccesses>
+        <apexClass>MassUserCreatorController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <tabSettings>
+        <tab>Mass_User_Creator</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>
