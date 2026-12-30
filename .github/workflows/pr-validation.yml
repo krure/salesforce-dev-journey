@@ -59,6 +59,8 @@ jobs:
     environment: devhub
     env:
       SCRATCH_ALIAS: ci-pr-${{ github.event.pull_request.number }}
+      SF_SCRATCH_SIGNUP_CONNECTED_APP: PlatformCLI
+      SF_SCRATCH_SIGNUP_CALLBACK_URL: http://localhost:1717/OauthRedirect
     steps:
       - uses: actions/checkout@v4
 
@@ -72,7 +74,7 @@ jobs:
           jwt-key: ${{ secrets.SF_JWT_KEY }}
           instance-url: ${{ vars.SF_INSTANCE_URL || 'https://login.salesforce.com' }}
           alias: devhub
-          set-default-dev-hub: 'true'
+          set-default-dev-hub: "true"
 
       - name: Crear scratch org (1 día de vida)
         run: |
