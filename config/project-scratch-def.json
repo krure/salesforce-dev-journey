@@ -9,9 +9,11 @@
     "mobileSettings": {
       "enableS1EncryptedStoragePref2": false
     },
-    "orgPreferenceSettings": {
-      "s1DesktopEnabled": true,
-      "networksEnabled": true
+    "LightningExperienceSettings": {
+      "enableS1DesktopEnabled": true
+    },
+    "CommunitiesSettings": {
+      "enableNetworksEnabled": true
     }
   }
 }
