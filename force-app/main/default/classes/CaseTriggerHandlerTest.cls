@@ -29,6 +29,11 @@
  */
 @IsTest
 private class CaseTriggerHandlerTest {
+  @TestSetup
+  static void initTest() {
+    Test.setMock(HttpCalloutMock.class, new CaseIntegrationMock());
+  }
+
   @IsTest
   static void shouldPreventCaseWithoutSubject() {
     Case c = new Case(Status = 'New');

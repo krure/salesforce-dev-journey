@@ -71,6 +71,7 @@ public class IntegrationService {
           c.Id,
           'High'
         );
+        c.Integration_Status__c = 'Error';
         c.Last_Integration_Error__c = 'Callout Error: ' + e.getMessage();
         casesToUpdate.add(c);
       }
