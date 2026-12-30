@@ -176,7 +176,9 @@ public with sharing class MassUserCreatorController {
 
     if (!assignments.isEmpty()) {
       if (
-        User.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED)
+        PermissionSetAssignment.SObjectType.getDescribe(
+            SObjectDescribeOptions.DEFERRED
+          )
           .isCreateable()
       )
         Database.insert(assignments, false);
