@@ -174,12 +174,12 @@ public with sharing class MassUserCreatorController {
       }
     }
 
-    if (
-      !assignments.isEmpty() &&
-      User.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED)
-        .isCreateable()
-    ) {
-      Database.insert(assignments, false);
+    if (!assignments.isEmpty()) {
+      if (
+        User.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED)
+          .isCreateable()
+      )
+        Database.insert(assignments, false);
     }
     return results;
   }
